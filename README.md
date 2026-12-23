@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="Agentic Invoice Auditor: Multilingual invoices read, checked against the ERP and explained"></p>
 
+<p align="center"><a href="https://github.com/sharathsrini/Agentic-Invoice-Auditor/actions/workflows/run.yml"><img src="https://github.com/sharathsrini/Agentic-Invoice-Auditor/actions/workflows/run.yml/badge.svg" alt="Tests"></a></p>
+
 Accounts teams get invoices as PDFs, Word files and phone scans, in several languages, and someone has to check each line against the purchase order. This project hands that job to a team of AI agents. They pick up new invoices, pull out the fields, translate German and Spanish into English, check every line against an ERP, flag what does not match, and write an audit report. Anything doubtful stops for a person to approve in a Streamlit app, and you can ask questions about every invoice processed so far.
 
 <table>
@@ -54,7 +56,11 @@ streamlit run ai_invoice_auditor/streamlit_app.py       # review UI
 python scripts/process_all_invoices.py                  # run every sample invoice
 ```
 
-Tests are in [`tests/`](tests). The full design, with data models, every agent's prompt and tools, guardrails and build order, is in [`docs/DESIGN.md`](docs/DESIGN.md).
+### Tests on every push
+
+GitHub Actions installs the project from `uv.lock` and runs the 11 tests that need no API key on every push: the pipeline graph and its 7 nodes, the 10 MCP tools, the API routes, the audit report's sections and the RAG graph. The latest results are in [`results/summary.md`](results/summary.md). The tests that call a model (extraction, translation, reranking, answers and the RAG Triad check) run locally with your own key.
+
+The full design, with data models, every agent's prompt and tools, guardrails and build order, is in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ---
 
