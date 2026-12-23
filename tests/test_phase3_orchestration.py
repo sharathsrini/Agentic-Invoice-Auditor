@@ -140,16 +140,16 @@ def test_mcp_client_call_tool_fallback():
     )
 
 
-# ---- Test 4: FastAPI invoice router has 4 endpoints ----
+# ---- Test 4: FastAPI invoice router has 5 endpoints ----
 
-def test_fastapi_invoice_router_has_4_endpoints():
-    """Verify invoice_router has exactly 4 APIRoute endpoints."""
+def test_fastapi_invoice_router_has_5_endpoints():
+    """Verify invoice_router has exactly 5 APIRoute endpoints, including the invoice list."""
     from ai_invoice_auditor.api.invoice_router import router
     from fastapi.routing import APIRoute
 
     api_routes = [r for r in router.routes if isinstance(r, APIRoute)]
-    assert len(api_routes) == 4, (
-        f"Expected 4 API routes, got {len(api_routes)}: "
+    assert len(api_routes) == 5, (
+        f"Expected 5 API routes, got {len(api_routes)}: "
         f"{[(r.path, r.methods) for r in api_routes]}"
     )
 
@@ -159,6 +159,7 @@ def test_fastapi_invoice_router_has_4_endpoints():
     expected = {
         "/invoice/process": {"POST"},
         "/invoice/{invoice_no}/resume": {"POST"},
+        "/invoice/": {"GET"},
         "/invoice/{invoice_no}/report": {"GET"},
         "/invoice/{invoice_no}": {"GET"},
     }
