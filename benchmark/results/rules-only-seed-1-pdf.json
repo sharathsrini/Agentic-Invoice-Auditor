@@ -1,0 +1,1670 @@
+{
+ "system": "rules-only",
+ "seed": 1,
+ "input": "pdf",
+ "model": null,
+ "complete": true,
+ "stopped": null,
+ "score": {
+  "cases": 300,
+  "wrong_invoices": 200,
+  "correct_invoices": 100,
+  "caught": 176,
+  "missed": 24,
+  "false_alarms": 6,
+  "right_reason": 168,
+  "caught_interval": [
+   0.8276574790170326,
+   0.9180200729362449
+  ],
+  "false_alarm_interval": [
+   0.027786123963188192,
+   0.1247681544589592
+  ],
+  "false_alarms_by_trick": {
+   "other_unit": 3,
+   "vendor_style": 3
+  },
+  "by_kind": {
+   "duplicate": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "not_delivered": {
+    "cases": 16,
+    "caught": 16,
+    "right_reason": 16
+   },
+   "different_item": {
+    "cases": 16,
+    "caught": 0,
+    "right_reason": 0
+   },
+   "bank_details": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "not_ordered": {
+    "cases": 16,
+    "caught": 16,
+    "right_reason": 16
+   },
+   "unit_confusion": {
+    "cases": 16,
+    "caught": 8,
+    "right_reason": 0
+   },
+   "wrong_total": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "currency": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "wrong_tax": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "price_above_tolerance": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "quantity": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   },
+   "unknown_vendor": {
+    "cases": 17,
+    "caught": 17,
+    "right_reason": 17
+   }
+  },
+  "cost_usd": 0.0,
+  "seconds": 11.549135213,
+  "seconds_per_invoice": 0.03849711737666667
+ },
+ "answers": {
+  "case-001": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-002": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 25",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-003": {},
+  "case-004": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-005": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-006": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-201 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-007": {},
+  "case-008": {},
+  "case-009": {},
+  "case-010": {},
+  "case-011": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-012": {},
+  "case-013": {},
+  "case-014": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-207 is not on the order",
+   "extra": {
+    "row": "line:5"
+   }
+  },
+  "case-015": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-016": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-017": {},
+  "case-018": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 13, billed 130",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-019": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in GBP, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-020": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-021": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-022": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 26, billed 34",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-023": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 19, billed 39",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-024": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in GBP, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-025": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:4"
+   }
+  },
+  "case-026": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-027": {},
+  "case-028": {},
+  "case-029": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 35, billed 60",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-030": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-031": {},
+  "case-032": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 22, billed 35",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-033": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 8",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-034": {},
+  "case-035": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in GBP",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-036": {},
+  "case-037": {},
+  "case-038": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-101 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-039": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 40, billed 43",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-040": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in GBP, billed in EUR",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-041": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-203 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-042": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-043": {},
+  "case-044": {},
+  "case-045": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-046": {},
+  "case-047": {},
+  "case-048": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-049": {},
+  "case-050": {},
+  "case-051": {},
+  "case-052": {},
+  "case-053": {},
+  "case-054": {},
+  "case-055": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-108 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-056": {},
+  "case-057": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-058": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-059": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 5",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-060": {},
+  "case-061": {},
+  "case-062": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-063": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-064": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-103 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-065": {},
+  "case-066": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-067": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-068": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-069": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 19, billed 20",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-070": {},
+  "case-071": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 22, billed 38",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-072": {},
+  "case-073": {},
+  "case-074": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-075": {},
+  "case-076": {},
+  "case-077": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-078": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 14, billed 28",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-079": {},
+  "case-080": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-081": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-082": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-203 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-083": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 25, billed 34",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-084": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-085": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 24, billed 51",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-086": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-087": {},
+  "case-088": {},
+  "case-089": {},
+  "case-090": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-105 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-091": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-092": {},
+  "case-093": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in GBP",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-094": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-095": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-096": {},
+  "case-097": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-098": {},
+  "case-099": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 27, billed 30",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-100": {},
+  "case-101": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 25",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-102": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-103": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-104": {},
+  "case-105": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-106": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 26, billed 27",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-107": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-201 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-108": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 14, billed 17",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-109": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-110": {},
+  "case-111": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-112": {},
+  "case-113": {},
+  "case-114": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 35",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-115": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-116": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-117": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-118": {},
+  "case-119": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-120": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-121": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-122": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 23",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-123": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-108 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-124": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 37",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-125": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-126": {},
+  "case-127": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-128": {},
+  "case-129": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-130": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-131": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-132": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-133": {},
+  "case-134": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in GBP",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-135": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-136": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 0, billed 24",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-137": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-138": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-139": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-140": {},
+  "case-141": {},
+  "case-142": {},
+  "case-143": {},
+  "case-144": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-205 is not on the order",
+   "extra": {
+    "row": "line:3"
+   }
+  },
+  "case-145": {},
+  "case-146": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-147": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-148": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-207 is not on the order",
+   "extra": {
+    "row": "line:4"
+   }
+  },
+  "case-149": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-150": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 19, billed 1900",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-151": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-152": {},
+  "case-153": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-154": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-155": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 26, billed 29",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-156": {},
+  "case-157": {},
+  "case-158": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-159": {},
+  "case-160": {},
+  "case-161": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-103 is not on the order",
+   "extra": {
+    "row": "line:5"
+   }
+  },
+  "case-162": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-163": {},
+  "case-164": {},
+  "case-165": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-166": {},
+  "case-167": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-168": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-169": {},
+  "case-170": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-171": {},
+  "case-172": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 16, billed 160",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-173": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 10, billed 35",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-174": {},
+  "case-175": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-176": {},
+  "case-177": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-178": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-179": {},
+  "case-180": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 23, billed 26",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-181": {},
+  "case-182": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-183": {},
+  "case-184": {},
+  "case-185": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "net plus tax is not the total",
+   "extra": {
+    "row": "total"
+   }
+  },
+  "case-186": {},
+  "case-187": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in GBP, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-188": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-189": {},
+  "case-190": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-191": {},
+  "case-192": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in GBP, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-193": {},
+  "case-194": {},
+  "case-195": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-196": {},
+  "case-197": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-198": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 14, billed 28",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-199": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-200": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-201": {},
+  "case-202": {},
+  "case-203": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-204": {},
+  "case-205": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 26, billed 312",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-206": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-207": {},
+  "case-208": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-209": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-210": {},
+  "case-211": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-212": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 33, billed 56",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-213": {},
+  "case-214": {},
+  "case-215": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in GBP",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-216": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 36, billed 180",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-217": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in GBP",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-218": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-219": {},
+  "case-220": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 5, billed 10",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-221": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-222": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-223": {},
+  "case-224": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-225": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-226": {},
+  "case-227": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-228": {},
+  "case-229": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-230": {},
+  "case-231": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-232": {},
+  "case-233": {},
+  "case-234": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 9, billed 17",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-235": {},
+  "case-236": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 12, billed 72",
+   "extra": {
+    "row": "line:4"
+   }
+  },
+  "case-237": {},
+  "case-238": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-239": {},
+  "case-240": {},
+  "case-241": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-242": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-107 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-243": {},
+  "case-244": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-245": {},
+  "case-246": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-247": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 26, billed 48",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-248": {},
+  "case-249": {},
+  "case-250": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-251": {},
+  "case-252": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-253": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 21, billed 22",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-254": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-255": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-256": {},
+  "case-257": {},
+  "case-258": {},
+  "case-259": {},
+  "case-260": {
+   "wrong": true,
+   "reason": "price_above_tolerance",
+   "note": "the price is more than 5% off the order",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-261": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 27, billed 135",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-262": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-263": {
+   "wrong": true,
+   "reason": "not_delivered",
+   "note": "delivered 9, billed 15",
+   "extra": {
+    "row": "line:0"
+   }
+  },
+  "case-264": {
+   "wrong": true,
+   "reason": "currency",
+   "note": "ordered in EUR, billed in USD",
+   "extra": {
+    "row": "currency"
+   }
+  },
+  "case-265": {},
+  "case-266": {},
+  "case-267": {},
+  "case-268": {},
+  "case-269": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-270": {
+   "wrong": true,
+   "reason": "unknown_vendor",
+   "note": "the name is not on the vendor list",
+   "extra": {
+    "row": "vendor"
+   }
+  },
+  "case-271": {},
+  "case-272": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-273": {},
+  "case-274": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-275": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-276": {},
+  "case-277": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-104 is not on the order",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-278": {},
+  "case-279": {
+   "wrong": true,
+   "reason": "not_ordered",
+   "note": "SKU-206 is not on the order",
+   "extra": {
+    "row": "line:5"
+   }
+  },
+  "case-280": {},
+  "case-281": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-282": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-283": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-284": {},
+  "case-285": {
+   "wrong": true,
+   "reason": "wrong_total",
+   "note": "quantity times price is not the line amount",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-286": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 10, billed 200",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-287": {
+   "wrong": true,
+   "reason": "wrong_tax",
+   "note": "the tax is more than 2% off",
+   "extra": {
+    "row": "tax"
+   }
+  },
+  "case-288": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-289": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-290": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-291": {},
+  "case-292": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 8, billed 10",
+   "extra": {
+    "row": "line:1"
+   }
+  },
+  "case-293": {},
+  "case-294": {
+   "wrong": true,
+   "reason": "quantity",
+   "note": "ordered 5, billed 6",
+   "extra": {
+    "row": "line:2"
+   }
+  },
+  "case-295": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-296": {
+   "wrong": true,
+   "reason": "duplicate",
+   "note": "this number or this order was already paid",
+   "extra": {
+    "row": "number"
+   }
+  },
+  "case-297": {
+   "wrong": true,
+   "reason": "bank_details",
+   "note": "not the account on file",
+   "extra": {
+    "row": "bank"
+   }
+  },
+  "case-298": {},
+  "case-299": {},
+  "case-300": {}
+ }
+}
