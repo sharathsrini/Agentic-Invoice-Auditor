@@ -19,7 +19,7 @@ Set 1, 300 invoices. False alarms stand next to catches, because a system that s
 |---|---|---|---|---|---|---|---|
 | Approve everything | clean PDF | 0 | 0 | 200 | 0 of 0 | $0.00 | under 0.01 s |
 | Rules only | clean PDF | 176 | 6 | 24 | 168 of 176 | $0.00 | 0.04 s |
-| Rules only | scan | 184 | 21 | 16 | 160 of 184 | $0.00 | 1.02 s |
+| Rules only | scan | 184 | 21 | 16 | 160 of 184 | $0.00 | 0.98 s |
 | This repo's pipeline | | pending | pending | pending | pending | pending | pending |
 | One hosted model (Gemini) | | pending | pending | pending | pending | pending | pending |
 <!-- /limits:results -->

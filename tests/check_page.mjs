@@ -72,7 +72,7 @@ async function playEverything(browser, name, width, height, more) {
   ok(await page.locator(".row").count() >= 7, "a round is on the screen when the page opens");
   ok((await message(page)).includes("tap that row"), "the first thing to do is said");
   const { top, bottom } = await page.locator("#fine").evaluate((b) => b.getBoundingClientRect().toJSON());
-  if (width > 900) ok(top >= 0 && bottom <= height, "the button is on the first screen");
+  if (width > 860) ok(top >= 0 && bottom <= height, "the button is on the first screen");
   await layout(page, name, "at the start");
   await shot("1-start");
 
@@ -140,7 +140,7 @@ async function playEverything(browser, name, width, height, more) {
     await layout(page, name, `language ${language}`);
     if (language === "de") await shot("4-german");
   }
-  if (width < 900) { // the drawing stays at the top while the controls scroll below it
+  if (width < 860) { // the drawing stays at the top while the controls scroll below it
     await page.evaluate(() => scrollTo(0, 400));
     await page.waitForTimeout(100);
     const stage = await page.locator("#stage").evaluate((s) => s.getBoundingClientRect().top);
