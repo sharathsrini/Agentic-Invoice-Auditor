@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Keys
+.env
+
+# Written by the pipeline when it runs
+chroma_db/
+outputs/
+logs/
+
+# Written by the benchmark and the tests
+benchmark/sets/
+results/junit.xml
+results/*.junit.xml
+node_modules/
