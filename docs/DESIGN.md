@@ -321,8 +321,8 @@ def scan_incoming(directory: str) -> list[dict]:
 ```
 
 **Known edge cases from data analysis:**
-- `INV_DE_004.meta.json` declares `.docx` but file is `.pdf` → scan uses actual file on disk, ignores meta's declared extension
-- `Actual_invoice.pdf` has no meta → treat as an out-of-band local file, skip and log, quarantine to `data/unmatched/`; exclude from capstone demo runs
+- A meta file may declare `.docx` while the file is a `.pdf` → scan uses actual file on disk, ignores meta's declared extension
+- A file without meta → treat as an out-of-band local file, skip and log
 
 ### 6.2 Extractor Agent
 
@@ -444,8 +444,7 @@ if invalid_currency:    status = "reject"         # invalid_currency_action
 ```
 
 **Expected outcomes per test invoice:**
-- `INV_EN_002`: flag — missing item_code
-- `INV_EN_005`: flag — missing currency + item_codes
+- `INV_EN_005_scan`: depends on how well the scan is read
 - `INV_EN_006`: flag — missing invoice_no + currency
 
 ### 6.5 Business Validation Agent
@@ -491,7 +490,7 @@ elif discrepancies:
 ```
 
 **Expected outcomes per test invoice:**
-- `INV_EN_001`: manual_review — SKU-002 price $3.50 vs ERP $3.00 (+16.7%)
+- `INV_EN_001`: manual_review — one price is 15% above the order
 - `INV_ES_003`: auto_approve — all values match, confidence ≥ 0.95
 - `INV_DE_004`: auto_approve — all values match
 
@@ -918,10 +917,7 @@ Applied at every agent boundary — not a single module but a cross-cutting conc
 
 | Issue | File | Fix |
 |---|---|---|
-| meta.json declares `.docx`, file is `.pdf` | `INV_DE_004.meta.json` | Change `"attachments": ["INV_DE_004.docx"]` → `"INV_DE_004.pdf"` |
-| No meta.json for local extra file | `Actual_invoice.pdf` | Move to `data/unmatched/` and exclude from capstone demo dataset |
-| No item_code column | `INV_EN_002.pdf`, `INV_EN_005_scan.png` | Extractor must fuzzy-match description → SKU |
-| Currency absent | `INV_EN_005_scan.png`, `INV_EN_006_malformed.pdf` | Infer from vendor context; flag as missing field |
+| Currency and invoice number absent | `INV_EN_006_malformed.pdf` | Infer the currency from vendor context; flag as missing fields |
 
 ---
 
@@ -1036,7 +1032,7 @@ dependencies = [
 6. Data Harvester Tool (pdfplumber + python-docx + pytesseract)
 7. Extractor Agent + provider-selected structuring + post-extraction hallucination check
 8. Lang-Bridge Tool + Translation Agent
-9. Fix `INV_DE_004.meta.json`
+9. Check that every `.meta.json` names its file
 
 ✅ **Acceptance:** All 6 invoices extract without crash; `INV_ES_003` returns `translation_confidence ≥ 0.90`; `INV_EN_006_malformed` extraction returns `invoice_no=None, currency=None`.
 
@@ -1049,7 +1045,7 @@ dependencies = [
 13. Reporting Agent + Jinja2 template
 14. MCP server + MCP-primary / direct-fallback pattern per node
 
-✅ **Acceptance:** Full pipeline run on `INV_EN_001` produces an HTML report at `outputs/reports/INV-1001_report.html` with status `manual_review` and SKU-002 discrepancy listed; `interrupt()` pauses graph and resumes on `Command(resume=...)`.
+✅ **Acceptance:** Full pipeline run on `INV_EN_001` produces an HTML report at `outputs/reports/INV-1001_report.html` with status `manual_review` and the price discrepancy listed; `interrupt()` pauses graph and resumes on `Command(resume=...)`.
 
 ---
 

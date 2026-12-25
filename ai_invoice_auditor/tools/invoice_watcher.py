@@ -2,7 +2,7 @@
 
 Finds actual attachment files by matching the stem prefix from .meta.json
 filenames, ignoring the meta-declared extension. This handles cases like
-INV_DE_004 where the meta declares .docx but the file is actually .pdf.
+a meta file that declares .docx when the file is actually .pdf.
 """
 
 import json

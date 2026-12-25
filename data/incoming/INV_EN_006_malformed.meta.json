@@ -1,7 +1,9 @@
 {
-  "sender": "accounts@oceanfreight.in",
-  "subject": "Invoice for Container Transport - PO-1006",
-  "received_timestamp": "2025-06-01T09:00:00Z",
+  "sender": "accounts@thistlewick.example",
+  "subject": "Invoice for PO-1006",
+  "received_timestamp": "2025-07-25T09:00:00Z",
   "language": "en",
-  "attachments": ["INV_EN_006_malformed.pdf"]
+  "attachments": [
+    "INV_EN_006_malformed.pdf"
+  ]
 }

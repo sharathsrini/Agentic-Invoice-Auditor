@@ -1,38 +1,44 @@
 [
-    {
-        "vendor_id": "VEND-001",
-        "vendor_name": "Global Logistics Ltd",
-        "country": "UK",
-        "currency": "USD"
-    },
-    {
-        "vendor_id": "VEND-002",
-        "vendor_name": "BlueOcean Transport Co.",
-        "country": "USA",
-        "currency": "USD"
-    },
-    {
-        "vendor_id": "VEND-003",
-        "vendor_name": "Transporte Ibérico S.A.",
-        "country": "Spain",
-        "currency": "EUR"
-    },
-    {
-        "vendor_id": "VEND-004",
-        "vendor_name": "HafenLogistik GmbH",
-        "country": "Germany",
-        "currency": "EUR"
-    },
-    {
-        "vendor_id": "VEND-005",
-        "vendor_name": "SwiftMove Couriers",
-        "country": "USA",
-        "currency": "USD"
-    },
-    {
-        "vendor_id": "VEND-006",
-        "vendor_name": "OceanFreight Pvt Ltd",
-        "country": "India",
-        "currency": "INR"
-    }
+  {
+    "vendor_id": "VEND-001",
+    "vendor_name": "Brindlemoor Supply Ltd",
+    "country": "GB",
+    "currency": "GBP",
+    "iban": "GB79DEMO00000079774728"
+  },
+  {
+    "vendor_id": "VEND-002",
+    "vendor_name": "Quillhaven Tools Ltd",
+    "country": "GB",
+    "currency": "GBP",
+    "iban": "GB04DEMO00000010339210"
+  },
+  {
+    "vendor_id": "VEND-003",
+    "vendor_name": "Valdorén Suministros S.L.",
+    "country": "ES",
+    "currency": "EUR",
+    "iban": "ES6400000000007735906106"
+  },
+  {
+    "vendor_id": "VEND-004",
+    "vendor_name": "Varnholt Technik GmbH",
+    "country": "DE",
+    "currency": "EUR",
+    "iban": "DE63000000007538939812"
+  },
+  {
+    "vendor_id": "VEND-005",
+    "vendor_name": "Pennydrake Fittings Ltd",
+    "country": "GB",
+    "currency": "USD",
+    "iban": "GB54DEMO00000037245431"
+  },
+  {
+    "vendor_id": "VEND-006",
+    "vendor_name": "Thistlewick Packaging Ltd",
+    "country": "GB",
+    "currency": "USD",
+    "iban": "GB06DEMO00000048950897"
+  }
 ]
