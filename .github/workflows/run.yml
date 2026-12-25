@@ -2,22 +2,77 @@ name: Tests
 
 on:
   push:
-    branches: [main]
-    paths-ignore: ["results/**", "README.md", "assets/**", "docs/**"]
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: run-${{ github.ref }}
+  group: run-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  run:
+  benchmark:
+    name: Benchmark, scorer and README numbers
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Tesseract with the four languages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq tesseract-ocr tesseract-ocr-deu tesseract-ocr-spa tesseract-ocr-fra
+      - name: Install the benchmark's packages from uv.lock
+        run: uv sync --frozen --only-group benchmark
+      - name: Test the generator, the checker, the scorer, the page's rules and the README
+        run: |
+          mkdir -p results
+          uv run --no-sync python -m pytest -v tests/test_benchmark.py tests/test_browser_engine.py tests/test_readme_numbers.py \
+            --junitxml=results/benchmark.junit.xml
+      - name: Make a set, check every case, run the two reference systems
+        run: |
+          uv run --no-sync python -m benchmark.generate --seed 1 --no-scans
+          uv run --no-sync python -m benchmark.checker benchmark/sets/seed-1
+          uv run --no-sync python -m benchmark.run --system approve-everything --seed 1 --out results/fresh
+          uv run --no-sync python -m benchmark.run --system rules-only --seed 1 --out results/fresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-results
+          path: results/
+
+  page:
+    name: The page in Chrome, 1360 x 820 and 390 x 844
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install playwright-core, which uses the Chrome already on the runner
+        run: npm install --no-save --no-package-lock playwright-core@1.63.0
+      - name: Press every control
+        run: node tests/check_page.mjs shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: page-screenshots
+          path: shots/
+
+  pipeline:
+    name: Pipeline wiring
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
     env:
       # Placeholders so the model clients can be built. No test here calls a model.
       MODEL_PROVIDER: gemini
@@ -26,43 +81,38 @@ jobs:
       LANGFUSE_SECRET_KEY: ""
     steps:
       - uses: actions/checkout@v4
-
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-
       - name: Install the project from uv.lock
-        run: uv sync --frozen
-
+        run: uv sync --frozen --group benchmark
       - name: Run the tests that need no API key
         run: |
           mkdir -p results
-          uv run pytest -v \
+          uv run --no-sync pytest -v \
             tests/test_phase3_orchestration.py \
             tests/test_phase4_rag_pipeline.py \
-            -k "not augment and not generate_node and not reflect_node and not index_node and not retrieve_node" \
+            tests/test_e2e_all_invoices.py \
+            tests/test_benchmark.py \
+            -k "health or erp_endpoints or pipeline_adapter or own_checks or (phase and not augment and not generate_node and not reflect_node and not index_node and not retrieve_node)" \
             --junitxml=results/junit.xml
-
       - name: Write the summary
         if: always()
-        run: uv run python ci/summarize.py results/junit.xml
-
+        run: uv run --no-sync python ci/summarize.py results/junit.xml
       - name: Show results on the run page
         if: always()
         run: |
           echo "## Test results" >> "$GITHUB_STEP_SUMMARY"
           cat results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: results
           path: results/
-
       - name: Save the latest results in the repo
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/summary.md
-          git diff --cached --quiet || (git commit -m "Update results" && git pull --rebase --autostash -q && git push)
+          git diff --cached --quiet || (git commit -m "Update results [skip ci]" && git pull --rebase --autostash -q && git push)

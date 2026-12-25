@@ -149,9 +149,9 @@ def test_extract_node():
     state = {
         "file_path": "data/incoming/INV_EN_001.pdf",
         "meta": {
-            "sender": "accounts@globallogistics.com",
+            "sender": "accounts@brindlemoor.example",
             "subject": "Invoice INV-1001 for PO-1001",
-            "received_timestamp": "2025-03-14T09:32:00Z",
+            "received_timestamp": "2025-05-11T09:00:00Z",
             "language": "en",
             "attachments": ["INV_EN_001.pdf"],
         },

@@ -36,37 +36,37 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_001.pdf",
         "meta": {
             "invoice_no": "INV-1001",
-            "sender": "accounts@globallogistics.com",
+            "sender": "accounts@brindlemoor.example",
             "subject": "Invoice INV-1001 for PO-1001",
             "language": "en",
             "attachments": ["INV_EN_001.pdf"],
         },
         "expect_language": "en",
         "expect_translation": False,
-        "expect_interrupt": True,  # SKU-002 price discrepancy
-        "description": "English PDF, PO-1001, SKU-002 price $3.50 vs ERP $3.00 -> manual_review",
+        "expect_interrupt": True,  # one price is 15% above the order
+        "description": "English PDF, PO-1001, one price 15% above the order -> manual_review",
     },
     {
         "id": "INV_EN_002",
         "file_path": "data/incoming/INV_EN_002.pdf",
         "meta": {
             "invoice_no": "INV-1002",
-            "sender": "finance@blueoceantransport.com",
-            "subject": "Invoice INV-1002 - Container Seals Delivery",
+            "sender": "accounts@quillhaven.example",
+            "subject": "Invoice INV-1002 for PO-1002",
             "language": "en",
             "attachments": ["INV_EN_002.pdf"],
         },
         "expect_language": "en",
         "expect_translation": False,
         "expect_interrupt": None,  # depends on LLM extraction
-        "description": "English PDF, no PO in subject (body fallback)",
+        "description": "English PDF, PO-1002",
     },
     {
         "id": "INV_ES_003",
         "file_path": "data/incoming/INV_ES_003.pdf",
         "meta": {
             "invoice_no": "FAC-2025-003",
-            "sender": "facturacion@transporteiberico.es",
+            "sender": "accounts@valdoren.example",
             "subject": "Factura FAC-2025-003 - Pedido PO-1003",
             "language": "es",
             "attachments": ["INV_ES_003.pdf"],
@@ -81,7 +81,7 @@ INVOICES = [
         "file_path": "data/incoming/INV_DE_004.pdf",
         "meta": {
             "invoice_no": "RE-2025-004",
-            "sender": "rechnung@hafenlogistik.de",
+            "sender": "accounts@varnholt.example",
             "subject": "Rechnung RE-2025-004 - Bestellung PO-1004",
             "language": "de",
             "attachments": ["INV_DE_004.pdf"],
@@ -89,15 +89,15 @@ INVOICES = [
         "expect_language": "de",
         "expect_translation": True,
         "expect_interrupt": None,
-        "description": "German PDF (meta said .docx, fixed), needs translation, PO-1004",
+        "description": "German PDF, needs translation, PO-1004",
     },
     {
         "id": "INV_EN_005",
         "file_path": "data/incoming/INV_EN_005_scan.png",
         "meta": {
             "invoice_no": "INV-1005",
-            "sender": "billing@swiftmovecouriers.com",
-            "subject": "Invoice INV-1005 - Fuel and Express Box Charges",
+            "sender": "accounts@pennydrake.example",
+            "subject": "Invoice INV-1005 for PO-1005",
             "language": "en",
             "attachments": ["INV_EN_005_scan.png"],
         },
@@ -111,8 +111,8 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_006_malformed.pdf",
         "meta": {
             "invoice_no": "INV-1006",
-            "sender": "accounts@oceanfreight.in",
-            "subject": "Invoice for Container Transport - PO-1006",
+            "sender": "accounts@thistlewick.example",
+            "subject": "Invoice for PO-1006",
             "language": "en",
             "attachments": ["INV_EN_006_malformed.pdf"],
         },
@@ -137,13 +137,13 @@ class TestEndToEnd:
         """ERP mock serves data correctly."""
         resp = client.get("/erp/vendor/VEND-001")
         assert resp.status_code == 200
-        assert "Global Logistics" in resp.json()["vendor_name"]
+        assert "Brindlemoor" in resp.json()["vendor_name"]
 
         resp = client.get("/erp/po/PO-1001")
         assert resp.status_code == 200
         assert len(resp.json()["line_items"]) == 3
 
-        resp = client.get("/erp/sku/SKU-001")
+        resp = client.get("/erp/sku/SKU-103")
         assert resp.status_code == 200
 
     @pytest.mark.parametrize(

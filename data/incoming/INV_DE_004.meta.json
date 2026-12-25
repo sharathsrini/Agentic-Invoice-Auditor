@@ -1,7 +1,9 @@
 {
-  "sender": "rechnung@hafenlogistik.de",
+  "sender": "accounts@varnholt.example",
   "subject": "Rechnung RE-2025-004 - Bestellung PO-1004",
-  "received_timestamp": "2025-05-02T11:00:00Z",
+  "received_timestamp": "2025-03-15T09:00:00Z",
   "language": "de",
-  "attachments": ["INV_DE_004.pdf"]
+  "attachments": [
+    "INV_DE_004.pdf"
+  ]
 }

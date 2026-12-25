@@ -24,7 +24,7 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_001.pdf",
         "meta": {
             "invoice_no": "INV-1001",
-            "sender": "accounts@globallogistics.com",
+            "sender": "accounts@brindlemoor.example",
             "subject": "Invoice INV-1001 for PO-1001",
             "language": "en",
             "attachments": ["INV_EN_001.pdf"],
@@ -34,8 +34,8 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_002.pdf",
         "meta": {
             "invoice_no": "INV-1002",
-            "sender": "finance@blueoceantransport.com",
-            "subject": "Invoice INV-1002 - Container Seals Delivery",
+            "sender": "accounts@quillhaven.example",
+            "subject": "Invoice INV-1002 for PO-1002",
             "language": "en",
             "attachments": ["INV_EN_002.pdf"],
         },
@@ -44,7 +44,7 @@ INVOICES = [
         "file_path": "data/incoming/INV_ES_003.pdf",
         "meta": {
             "invoice_no": "FAC-2025-003",
-            "sender": "facturacion@transporteiberico.es",
+            "sender": "accounts@valdoren.example",
             "subject": "Factura FAC-2025-003 - Pedido PO-1003",
             "language": "es",
             "attachments": ["INV_ES_003.pdf"],
@@ -54,7 +54,7 @@ INVOICES = [
         "file_path": "data/incoming/INV_DE_004.pdf",
         "meta": {
             "invoice_no": "RE-2025-004",
-            "sender": "rechnung@hafenlogistik.de",
+            "sender": "accounts@varnholt.example",
             "subject": "Rechnung RE-2025-004 - Bestellung PO-1004",
             "language": "de",
             "attachments": ["INV_DE_004.pdf"],
@@ -64,8 +64,8 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_005_scan.png",
         "meta": {
             "invoice_no": "INV-1005",
-            "sender": "billing@swiftmovecouriers.com",
-            "subject": "Invoice INV-1005 - Fuel and Express Box Charges",
+            "sender": "accounts@pennydrake.example",
+            "subject": "Invoice INV-1005 for PO-1005",
             "language": "en",
             "attachments": ["INV_EN_005_scan.png"],
         },
@@ -74,8 +74,8 @@ INVOICES = [
         "file_path": "data/incoming/INV_EN_006_malformed.pdf",
         "meta": {
             "invoice_no": "INV-1006",
-            "sender": "accounts@oceanfreight.in",
-            "subject": "Invoice for Container Transport - PO-1006",
+            "sender": "accounts@thistlewick.example",
+            "subject": "Invoice for PO-1006",
             "language": "en",
             "attachments": ["INV_EN_006_malformed.pdf"],
         },
